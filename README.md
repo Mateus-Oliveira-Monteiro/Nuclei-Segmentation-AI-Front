@@ -2,6 +2,15 @@
 
 Aplicacao web em React para autenticar usuarios, selecionar imagens de microscopia ou enviar arquivos, solicitar a segmentacao ao backend e visualizar os resultados morfometricos.
 
+![React](https://img.shields.io/badge/React%2019-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Azure Static Web Apps](https://img.shields.io/badge/Azure%20Static%20Web%20Apps-0078D4?logo=microsoftazure&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+
+> 🔗 **Demo:** [nuclei-segmentation-ai-front.vercel.app](https://nuclei-segmentation-ai-front.vercel.app) · **Back-end:** [Nuclei-Segmentation-AI](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI)
+
+![Exemplo de resultado exibido pela interface](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI/raw/master/static/results/campo_3_result.png)
+
 ## Visao geral
 
 O frontend e uma SPA criada com Vite e React 19. Ele nao executa o modelo de inteligencia artificial no navegador. Seu papel e oferecer a interface e consumir a API Flask do backend.
@@ -17,20 +26,25 @@ O usuario pode:
 
 ## Arquitetura e fluxo
 
-```text
-Navegador
-	|
-	| login e token Bearer
-	v
-Frontend React + Vite
-	|
-	| POST /api/segment ou /api/upload-and-segment
-	v
-Backend Flask + StarDist
-	|
-	| overlay, histograma, CSV e estatisticas
-	v
-Azure Blob Storage ou armazenamento local do backend
+```mermaid
+flowchart TD
+    N([Navegador]) -->|login · token Bearer| F[Front-end React + Vite]
+    F -->|POST /api/segment<br/>ou /api/upload-and-segment| B[Back-end Flask + StarDist]
+    B -->|overlay · histograma · CSV · estatísticas| S[(Azure Blob Storage<br/>ou disco do back-end)]
+    S -->|URLs| F
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> VerificaToken: localStorage tem token?
+    VerificaToken --> Login: não / inválido
+    VerificaToken --> Painel: GET /api/verify-token OK
+    Login --> Painel: POST /api/login
+    Painel --> Processando: escolhe amostra ou envia arquivo
+    Processando --> Resultados: JSON com contagem, estatísticas e URLs
+    Processando --> Painel: erro (exibido na tela)
+    Resultados --> Painel: nova análise
+    Painel --> Login: logout / token expirado
 ```
 
 ### Inicializacao
