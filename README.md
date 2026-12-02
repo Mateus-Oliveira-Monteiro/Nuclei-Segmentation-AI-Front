@@ -1,156 +1,156 @@
 # Nuclei Segmentation AI - Frontend
 
-Aplicacao web em React para autenticar usuarios, selecionar imagens de microscopia ou enviar arquivos, solicitar a segmentacao ao backend e visualizar os resultados morfometricos.
+React web application to authenticate users, select microscopy images or upload files, request segmentation from the back end and view the morphometric results.
 
 ![React](https://img.shields.io/badge/React%2019-20232A?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Azure Static Web Apps](https://img.shields.io/badge/Azure%20Static%20Web%20Apps-0078D4?logo=microsoftazure&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-> 🔗 **Demo:** [nuclei-segmentation-ai-front.vercel.app](https://nuclei-segmentation-ai-front.vercel.app) · **Back-end:** [Nuclei-Segmentation-AI](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI)
+> 🔗 **Demo:** [nuclei-segmentation-ai-front.vercel.app](https://nuclei-segmentation-ai-front.vercel.app) · **Back end:** [Nuclei-Segmentation-AI](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI)
 
-![Exemplo de resultado exibido pela interface](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI/raw/master/static/results/campo_3_result.png)
+![Sample result shown by the interface](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI/raw/master/static/results/campo_3_result.png)
 
-## Visao geral
+## Overview
 
-O frontend e uma SPA criada com Vite e React 19. Ele nao executa o modelo de inteligencia artificial no navegador. Seu papel e oferecer a interface e consumir a API Flask do backend.
+The front end is a SPA built with Vite and React 19. It does not run the AI model in the browser; its job is to provide the interface and consume the back end's Flask API.
 
-O usuario pode:
+The user can:
 
-- entrar usando a credencial configurada no ambiente do backend;
-- selecionar uma imagem predefinida;
-- enviar TIFF, PNG ou JPEG de ate 50 MB;
-- acompanhar o processamento;
-- visualizar a contagem de nucleos, estatisticas, overlay e histograma;
-- baixar o CSV, a imagem segmentada e o histograma.
+- sign in with the credential configured in the back end's environment;
+- select a predefined image;
+- upload a TIFF, PNG or JPEG of up to 50 MB;
+- follow the processing;
+- view the nuclei count, statistics, overlay and histogram;
+- download the CSV, the segmented image and the histogram.
 
-## Arquitetura e fluxo
+## Architecture and flow
 
 ```mermaid
 flowchart TD
-    N([Navegador]) -->|login · token Bearer| F[Front-end React + Vite]
-    F -->|POST /api/segment<br/>ou /api/upload-and-segment| B[Back-end Flask + StarDist]
-    B -->|overlay · histograma · CSV · estatísticas| S[(Azure Blob Storage<br/>ou disco do back-end)]
+    N([Browser]) -->|login · Bearer token| F[React + Vite front end]
+    F -->|POST /api/segment<br/>or /api/upload-and-segment| B[Flask + StarDist back end]
+    B -->|overlay · histogram · CSV · statistics| S[(Azure Blob Storage<br/>or back-end disk)]
     S -->|URLs| F
 ```
 
 ```mermaid
 stateDiagram-v2
-    [*] --> VerificaToken: localStorage tem token?
-    VerificaToken --> Login: não / inválido
-    VerificaToken --> Painel: GET /api/verify-token OK
-    Login --> Painel: POST /api/login
-    Painel --> Processando: escolhe amostra ou envia arquivo
-    Processando --> Resultados: JSON com contagem, estatísticas e URLs
-    Processando --> Painel: erro (exibido na tela)
-    Resultados --> Painel: nova análise
-    Painel --> Login: logout / token expirado
+    [*] --> CheckToken: token in localStorage?
+    CheckToken --> Login: no / invalid
+    CheckToken --> Dashboard: GET /api/verify-token OK
+    Login --> Dashboard: POST /api/login
+    Dashboard --> Processing: pick a sample or upload a file
+    Processing --> Results: JSON with count, statistics and URLs
+    Processing --> Dashboard: error (shown on screen)
+    Results --> Dashboard: new analysis
+    Dashboard --> Login: logout / expired token
 ```
 
-### Inicializacao
+### Startup
 
-1. `main.jsx` monta o componente `App`.
-2. `App` procura um token de sessao salvo no `localStorage`.
-3. Quando existe token, o frontend chama `GET /api/verify-token`.
-4. Token invalido ou expirado remove a sessao e exibe a tela de login.
-5. Token valido libera o painel de analise.
+1. `main.jsx` mounts the `App` component.
+2. `App` looks for a session token saved in `localStorage`.
+3. If there is a token, the front end calls `GET /api/verify-token`.
+4. An invalid or expired token clears the session and shows the login screen.
+5. A valid token unlocks the analysis dashboard.
 
-### Analise de imagem predefinida
+### Analyzing a predefined image
 
-1. O usuario escolhe uma amostra.
-2. O frontend envia `image_name` para `POST /api/segment`.
-3. O backend carrega o TIFF cadastrado e executa a inferencia StarDist.
-4. O frontend renderiza os dados retornados e monta as URLs dos resultados.
+1. The user picks a sample.
+2. The front end sends `image_name` to `POST /api/segment`.
+3. The back end loads the registered TIFF and runs StarDist inference.
+4. The front end renders the returned data and builds the result URLs.
 
-### Upload de arquivo
+### File upload
 
-1. O usuario seleciona ou arrasta um arquivo para a area de upload.
-2. O componente valida extensao e tamanho antes do envio.
-3. O frontend envia o arquivo no campo multipart `file` para `POST /api/upload-and-segment`.
-4. O backend processa o arquivo temporario e retorna os mesmos tipos de resultado.
+1. The user selects or drags a file into the upload area.
+2. The component validates extension and size before sending.
+3. The front end sends the file in the multipart field `file` to `POST /api/upload-and-segment`.
+4. The back end processes the temporary file and returns the same kinds of results.
 
-## Autenticacao no frontend
+## Authentication in the front end
 
-O frontend nao contem senha, connection string ou chave privada. A credencial e validada exclusivamente pelo backend.
+The front end contains no password, connection string or private key. The credential is validated only by the back end.
 
-Depois do login, o token retornado e salvo em `localStorage` com a chave `nuclei_auth_token` e enviado assim:
+After login, the returned token is saved in `localStorage` under the key `nuclei_auth_token` and sent like this:
 
 ```text
-Authorization: Bearer <TOKEN_DE_SESSAO>
+Authorization: Bearer <SESSION_TOKEN>
 ```
 
-O token deve ser tratado como dado sensivel. Nao o inclua em screenshots, logs, issues, commits ou documentacao.
+Treat the token as sensitive data. Don't include it in screenshots, logs, issues, commits or documentation.
 
-## Configuracao da API
+## API configuration
 
-Crie um arquivo `.env` local a partir de `.env.example`:
+Create a local `.env` file from `.env.example`:
 
 ```bash
 cp .env.example .env
 ```
 
-Configure apenas a URL publica do backend:
+Set only the back end's public URL:
 
 ```text
 VITE_API_BASE_URL=http://localhost:5000
 ```
 
-Para producao, use a URL do App Service ou gateway do backend. O valor e incorporado no bundle durante o build, portanto nao coloque nessa variavel nenhum segredo.
+In production, use the URL of the back end's App Service or gateway. The value is embedded in the bundle at build time, so never put secrets in this variable.
 
-O Vite disponibiliza ao frontend somente variaveis iniciadas por `VITE_`. Chaves de Azure, senhas, tokens de longa duracao e connection strings nunca devem ser adicionados a esse arquivo.
+Vite only exposes variables that start with `VITE_` to the front end. Azure keys, passwords, long-lived tokens and connection strings must never be added to this file.
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 .
-├── index.html                 # Documento HTML inicial
-├── package.json               # Dependencias e scripts
-├── vite.config.js             # Configuracao do Vite
-├── eslint.config.js           # Regras do ESLint
-├── .env.example               # Exemplo sem segredos
-├── public/                    # Arquivos publicos estaticos
+├── index.html                 # Initial HTML document
+├── package.json               # Dependencies and scripts
+├── vite.config.js             # Vite configuration
+├── eslint.config.js           # ESLint rules
+├── .env.example               # Example without secrets
+├── public/                    # Static public files
 └── src/
-	 ├── main.jsx               # Entrada da aplicacao
-	 ├── App.jsx                # Estado, autenticacao, chamadas e resultados
-	 ├── App.css                # Layout, componentes e tema visual
-	 ├── index.css              # Reset e estilos globais
+	 ├── main.jsx               # Application entry point
+	 ├── App.jsx                # State, authentication, API calls and results
+	 ├── App.css                # Layout, components and visual theme
+	 ├── index.css              # Reset and global styles
 	 ├── components/
-	 │   ├── Login.jsx          # Formulario de autenticacao
-	 │   └── ImageUpload.jsx     # Upload, drag-and-drop e validacao
+	 │   ├── Login.jsx          # Authentication form
+	 │   └── ImageUpload.jsx     # Upload, drag-and-drop and validation
 	 └── assets/images/
-		  └── tiff images/       # Previews PNG das imagens predefinidas
+		  └── tiff images/       # PNG previews of the predefined images
 ```
 
-## Estado da aplicacao
+## Application state
 
-`App.jsx` controla:
+`App.jsx` manages:
 
-- `authToken`: token atual da sessao;
-- `activeTab`: modo de imagem predefinida ou upload;
-- `selectedPreset`: imagem cadastrada selecionada;
-- `uploadedFile`: arquivo escolhido pelo usuario;
-- `isLoading`: bloqueia a interface durante a requisicao;
-- `result`: resposta de sucesso da API;
-- `error`: mensagem apresentada quando a requisicao falha.
+- `authToken`: current session token;
+- `activeTab`: predefined image or upload mode;
+- `selectedPreset`: selected registered image;
+- `uploadedFile`: file chosen by the user;
+- `isLoading`: locks the interface during the request;
+- `result`: successful API response;
+- `error`: message shown when the request fails.
 
-O componente `ImageUpload` tambem valida:
+The `ImageUpload` component also validates:
 
-- extensoes `.tif`, `.tiff`, `.png`, `.jpg` e `.jpeg`;
-- tamanho maximo de 50 MB;
-- selecao por dialogo ou arrastar e soltar;
-- remocao do arquivo antes do processamento.
+- `.tif`, `.tiff`, `.png`, `.jpg` and `.jpeg` extensions;
+- a maximum size of 50 MB;
+- selection through a dialog or drag-and-drop;
+- removing the file before processing.
 
-## Contrato consumido da API
+## API contract consumed
 
 ### Login
 
-`POST /api/login` recebe a credencial digitada pelo usuario e retorna um token. O frontend nao conhece nem documenta o valor dessa credencial.
+`POST /api/login` receives the credential typed by the user and returns a token. The front end neither knows nor documents the credential's value.
 
-### Imagem predefinida
+### Predefined image
 
 ```http
 POST /api/segment
-Authorization: Bearer <TOKEN_DE_SESSAO>
+Authorization: Bearer <SESSION_TOKEN>
 Content-Type: application/json
 ```
 
@@ -162,13 +162,13 @@ Content-Type: application/json
 
 ```http
 POST /api/upload-and-segment
-Authorization: Bearer <TOKEN_DE_SESSAO>
+Authorization: Bearer <SESSION_TOKEN>
 Content-Type: multipart/form-data
 ```
 
-Campo enviado: `file`.
+Field sent: `file`.
 
-### Resposta usada na interface
+### Response used by the interface
 
 ```json
 {
@@ -184,69 +184,69 @@ Campo enviado: `file`.
 	 "mean_diameter": 0,
 	 "mean_solidity": 0
   },
-  "result_image_url": "<URL_DO_OVERLAY>",
-  "histogram_url": "<URL_DO_HISTOGRAMA>",
-  "csv_download_url": "<URL_DO_CSV>",
+  "result_image_url": "<OVERLAY_URL>",
+  "histogram_url": "<HISTOGRAM_URL>",
+  "csv_download_url": "<CSV_URL>",
   "nuclei_data": []
 }
 ```
 
-Quando a API retorna um caminho relativo, `App.jsx` o combina com `VITE_API_BASE_URL`. URLs absolutas sao usadas diretamente.
+When the API returns a relative path, `App.jsx` combines it with `VITE_API_BASE_URL`. Absolute URLs are used as-is.
 
-## Tema e experiencia visual
+## Theme and visual experience
 
-O tema atual usa superficies escuras grafite, azul ardosia para acoes principais, verde suave para estados positivos e cobre discreto para atencao. O layout foi mantido responsivo para telas menores, com estados visuais para:
+The current theme uses dark graphite surfaces, slate blue for primary actions, soft green for positive states and a subtle copper for warnings. The layout stays responsive on smaller screens, with visual states for:
 
-- login e sessao autenticada;
-- abas e selecao de amostras;
+- login and authenticated session;
+- tabs and sample selection;
 - drag-and-drop;
-- processamento em andamento;
-- erro de validacao ou comunicacao;
-- resultados e downloads.
+- processing in progress;
+- validation or communication errors;
+- results and downloads.
 
-## Desenvolvimento local
+## Local development
 
-Requisitos: Node.js compativel com Vite 6.
+Requirements: a Node.js version compatible with Vite 6.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abra a URL indicada pelo Vite. O backend tambem precisa estar executando e ser acessivel pela URL configurada em `VITE_API_BASE_URL`.
+Open the URL shown by Vite. The back end must also be running and reachable at the URL set in `VITE_API_BASE_URL`.
 
 ## Scripts
 
-| Comando | Finalidade |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento com hot reload. |
-| `npm run build` | Gera o bundle de producao em `dist/`. |
-| `npm run preview` | Serve localmente o bundle de producao. |
-| `npm run lint` | Executa o ESLint. |
+| `npm run dev` | Starts the dev server with hot reload. |
+| `npm run build` | Builds the production bundle in `dist/`. |
+| `npm run preview` | Serves the production bundle locally. |
+| `npm run lint` | Runs ESLint. |
 
-## Deploy no Azure Static Web Apps
+## Deploying to Azure Static Web Apps
 
-1. Configure o pipeline para usar `Nuclei-Segmentation-AI-Front` como diretorio da aplicacao.
-2. Defina a variavel `VITE_API_BASE_URL` nas configuracoes do ambiente de build.
-3. Execute `npm run build` no pipeline.
-4. Publique o diretorio `dist/` gerado pelo Vite.
-5. Garanta que o backend permita requisicoes CORS do dominio publicado.
-6. Teste login, upload, imagem predefinida e downloads apos a publicacao.
+1. Configure the pipeline to use `Nuclei-Segmentation-AI-Front` as the app directory.
+2. Set the `VITE_API_BASE_URL` variable in the build environment settings.
+3. Run `npm run build` in the pipeline.
+4. Publish the `dist/` folder generated by Vite.
+5. Make sure the back end allows CORS requests from the published domain.
+6. After publishing, test login, upload, predefined images and downloads.
 
-Nao coloque segredos nas variaveis `VITE_*`: elas ficam visiveis no JavaScript entregue ao navegador.
+Never put secrets in `VITE_*` variables: they are visible in the JavaScript delivered to the browser.
 
-## Diagnostico
+## Troubleshooting
 
-- `401`: token ausente, invalido ou expirado; faca login novamente.
-- Erro de rede: confira `VITE_API_BASE_URL`, disponibilidade do backend e CORS.
-- Upload rejeitado: confira extensao e limite de 50 MB.
-- Resultado sem imagem: verifique se as URLs retornadas pela API sao acessiveis pelo navegador.
-- Alteracao no `.env` sem efeito: reinicie o Vite, pois as variaveis sao lidas durante o build.
+- `401`: missing, invalid or expired token; sign in again.
+- Network error: check `VITE_API_BASE_URL`, back-end availability and CORS.
+- Upload rejected: check the extension and the 50 MB limit.
+- Result without image: check that the URLs returned by the API are reachable from the browser.
+- `.env` change has no effect: restart Vite, since variables are read at build time.
 
-## Seguranca
+## Security
 
-- Nao commite `.env`.
-- Nao inclua senhas, tokens, connection strings ou chaves de API no frontend.
-- Considere o token salvo no navegador como dado sensivel.
-- Use HTTPS no frontend e no backend em producao.
-- Restrinja CORS ao dominio oficial do frontend.
+- Don't commit `.env`.
+- Don't include passwords, tokens, connection strings or API keys in the front end.
+- Treat the token stored in the browser as sensitive data.
+- Use HTTPS for the front end and back end in production.
+- Restrict CORS to the front end's official domain.
