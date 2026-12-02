@@ -44,9 +44,9 @@ export default function Login({ onLoginSuccess, apiBaseUrl }) {
       <div className="login-card">
         <div className="login-header">
           <div className="login-badge">🔬 ACESSO SEGURO</div>
-          <h2>Nuclei-Segmentation AI</h2>
+          <h2>CellScan</h2>
           <p className="login-subtitle">
-            Ambiente restrito de segmentação e morfometria celular com StarDist.
+            Plataforma baseada em Inteligência Artificial para quantificação automatizada de células em imagens microscópicas.
           </p>
         </div>
 

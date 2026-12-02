@@ -184,9 +184,9 @@ function App() {
             Sair 🚪
           </button>
         </div>
-        <h1>🔬 Nuclei-Segmentation with AI</h1>
+        <h1>🔬 CellScan</h1>
         <p className="subtitle">
-          Segmentação de núcleos em imagens microscópicas com Deep Learning (StarDist)
+          Plataforma baseada em Inteligência Artificial para quantificação automatizada de células em imagens microscópicas
         </p>
       </header>
 
@@ -360,8 +360,8 @@ function App() {
                   <span className="stat-value">{result.statistics.max_area} px²</span>
                 </div>
                 <div className="stat-card">
-                  <span className="stat-label">Desvio Padrão</span>
-                  <span className="stat-value">{result.statistics.std_area.toFixed(2)}</span>
+                  <span className="stat-label">Desvio Padrão da Área</span>
+                  <span className="stat-value">{result.statistics.std_area.toFixed(2)} px²</span>
                 </div>
                 <div className="stat-card">
                   <span className="stat-label">Diâmetro Médio</span>
@@ -397,7 +397,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>Nuclei-Segmentation with AI © 2026 • StarDist & Azure Cloud</p>
+        <p>CellScan © 2026 • StarDist & Azure Cloud</p>
       </footer>
     </div>
   )

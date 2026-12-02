@@ -891,21 +891,21 @@ body {
 }
 
 
-/* Institutional dark theme */
+/* Institutional light theme */
 :root {
-  --surface-0: #10161b;
-  --surface-1: #172027;
-  --surface-2: #1d2931;
-  --surface-3: #24323b;
-  --line: rgba(196, 213, 220, 0.14);
-  --line-strong: rgba(196, 213, 220, 0.26);
-  --text: #e8edf2;
-  --muted: #96a8b2;
-  --accent: #89a9b7;
-  --accent-strong: #b6cbd2;
-  --success: #9bbba9;
-  --warning: #c5a578;
-  --danger: #d59a9a;
+  --surface-0: #f4f6f8;
+  --surface-1: #ffffff;
+  --surface-2: #f8fafb;
+  --surface-3: #eaf0f3;
+  --line: rgba(31, 52, 64, 0.12);
+  --line-strong: rgba(31, 52, 64, 0.24);
+  --text: #1b2a33;
+  --muted: #5b6d78;
+  --accent: #2f6378;
+  --accent-strong: #1f4a5b;
+  --success: #2f6b4f;
+  --warning: #8a6420;
+  --danger: #a33b3b;
 }
 
 body {
@@ -925,7 +925,7 @@ body {
   background: var(--surface-1);
   border-color: var(--line);
   border-radius: 10px;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 30px rgba(31, 52, 64, 0.08);
 }
 
 .header {
@@ -1019,7 +1019,7 @@ body {
 .image-btn.selected {
   background: var(--surface-3);
   border-color: var(--accent);
-  box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px rgba(0, 0, 0, 0.18);
+  box-shadow: inset 3px 0 0 var(--accent), 0 6px 16px rgba(31, 52, 64, 0.1);
 }
 
 .selected-info strong,
@@ -1031,15 +1031,15 @@ body {
 .submit-btn,
 .login-submit-btn {
   background: var(--accent);
-  color: #102027;
+  color: #ffffff;
   border-radius: 6px;
-  box-shadow: 0 8px 20px rgba(50, 75, 86, 0.28);
+  box-shadow: 0 6px 16px rgba(47, 99, 120, 0.22);
 }
 
 .submit-btn:hover:not(:disabled),
 .login-submit-btn:hover:not(:disabled) {
   background: var(--accent-strong);
-  box-shadow: 0 10px 24px rgba(50, 75, 86, 0.38);
+  box-shadow: 0 8px 20px rgba(47, 99, 120, 0.3);
   filter: none;
 }
 
@@ -1061,7 +1061,7 @@ body {
 }
 
 .dropzone {
-  background: rgba(16, 22, 27, 0.35);
+  background: var(--surface-2);
   border-color: var(--line-strong);
   border-radius: 8px;
 }
@@ -1102,7 +1102,7 @@ body {
   background: var(--surface-1);
   border-color: var(--line);
   border-radius: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 16px 40px rgba(31, 52, 64, 0.12);
 }
 
 .login-badge {
@@ -1128,4 +1128,46 @@ body {
   border-color: var(--line);
 }
 
+/* Light theme: text colors inherited from the original palette */
+.image-btn,
+.loading-container p,
+.analyzed-value,
+.upload-sub-text span,
+.download-btn,
+.input-group label,
+.password-input-container input {
+  color: var(--text);
+}
+
+.count-label,
+.analyzed-label,
+.stat-label,
+.upload-sub-text,
+.file-size,
+.login-subtitle,
+.toggle-password-btn,
+.login-footer p {
+  color: var(--muted);
+}
+
+.logout-btn:hover {
+  color: var(--danger);
+}
+
+.error-container,
+.remove-file-btn,
+.validation-error,
+.login-error {
+  color: var(--danger);
+}
+
+.tab-btn.active,
+.dropzone:hover,
+.password-input-container input:focus {
+  border-color: var(--accent);
+}
+
+.login-badge {
+  color: var(--accent-strong);
+}
 
