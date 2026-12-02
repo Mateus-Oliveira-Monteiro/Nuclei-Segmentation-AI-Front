@@ -3,9 +3,9 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: dark;
-  color: #e8edf2;
-  background-color: #10161b;
+  color-scheme: light;
+  color: #1b2a33;
+  background-color: #f4f6f8;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,11 +15,11 @@
 
 a {
   font-weight: 500;
-  color: #89a9b7;
+  color: #2f6378;
   text-decoration: inherit;
 }
 a:hover {
-  color: #b6cbd2;
+  color: #1f4a5b;
 }
 
 body {
@@ -35,6 +35,6 @@ h1 {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid #89a9b7;
+  outline: 2px solid #2f6378;
   outline-offset: 3px;
 }
