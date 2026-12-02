@@ -1,13 +1,15 @@
-# Nuclei Segmentation AI - Frontend
+# CellScan — Nuclei Segmentation AI (Frontend)
 
-React web application to authenticate users, select microscopy images or upload files, request segmentation from the back end and view the morphometric results.
+Front end of **CellScan**, my undergraduate thesis (TCC). It is a React web application to authenticate users, select microscopy images or upload files, request segmentation from the back end and view the morphometric results.
 
 ![React](https://img.shields.io/badge/React%2019-20232A?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Azure Static Web Apps](https://img.shields.io/badge/Azure%20Static%20Web%20Apps-0078D4?logo=microsoftazure&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-> 🔗 **Demo:** [nuclei-segmentation-ai-front.vercel.app](https://nuclei-segmentation-ai-front.vercel.app) · **Back end:** [Nuclei-Segmentation-AI](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI)
+> 🔗 **Back end:** [Nuclei-Segmentation-AI](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI) · 📄 **Thesis and slides:** [docs/tcc in the back-end repository](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI/tree/master/docs/tcc)
+
+> [!NOTE]
+> **Project status: offline.** The front end was published on Azure Static Web Apps during the thesis, and the cloud resources were shut down afterwards to avoid costs. There is no live demo, but the app can be run locally (see below).
 
 ![Sample result shown by the interface](https://github.com/Mateus-Oliveira-Monteiro/Nuclei-Segmentation-AI/raw/master/static/results/campo_3_result.png)
 
@@ -225,6 +227,8 @@ Open the URL shown by Vite. The back end must also be running and reachable at t
 | `npm run lint` | Runs ESLint. |
 
 ## Deploying to Azure Static Web Apps
+
+> These are the steps that were used during the thesis. The Azure resources are currently shut down.
 
 1. Configure the pipeline to use `Nuclei-Segmentation-AI-Front` as the app directory.
 2. Set the `VITE_API_BASE_URL` variable in the build environment settings.
